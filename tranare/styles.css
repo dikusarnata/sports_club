@@ -1,0 +1,889 @@
+/* ==========================================================================
+   HAMMARBY SPORTKLUBB — COACH DASHBOARD STYLES (css/styles.css)
+   Кольорова гама: Насичений зелений (#198754), темно-зелений (#115c39),
+   білий (#FFFFFF) та світлий м'ятно-сірий фон (#F5F8F5).
+   ========================================================================== */
+
+:root {
+    --hs-green: #198754;
+    --hs-green-dark: #115c39;
+    --hs-green-darker: #0c4429;
+    --hs-green-light: #e8f5ee;
+    --hs-green-soft: #f0f9f4;
+    --hs-green-border: #c6e6d5;
+
+    --hs-bg: #f5f8f5;
+    --hs-surface: #ffffff;
+    --hs-text: #16241d;
+    --hs-text-muted: #5a6e63;
+    --hs-border: #dfe8e2;
+
+    --hs-danger: #dc3545;
+    --hs-danger-bg: #fdebec;
+
+    --hs-sidebar-width: 270px;
+    --hs-topbar-height: 70px;
+
+    --hs-radius-sm: 8px;
+    --hs-radius-md: 14px;
+    --hs-radius-lg: 18px;
+
+    --hs-shadow-xs: 0 1px 3px rgba(17, 92, 57, 0.04);
+    --hs-shadow-sm: 0 4px 14px rgba(17, 92, 57, 0.06);
+    --hs-shadow-md: 0 10px 26px rgba(17, 92, 57, 0.1);
+
+    --hs-transition: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Базові налаштування та захист від горизонтального скролу */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body.page-tranare {
+    margin: 0;
+    background-color: var(--hs-bg);
+    color: var(--hs-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   БІЧНА ПАНЕЛЬ (SIDEBAR)
+   ========================================================================== */
+
+.hs-sidebar-col {
+    flex: 0 0 auto;
+}
+
+.hs-sidebar {
+    background: linear-gradient(180deg, var(--hs-surface) 0%, #fafcfa 100%);
+    border-right: 1px solid var(--hs-border);
+    color: var(--hs-text);
+    --bs-offcanvas-width: var(--hs-sidebar-width);
+}
+
+@media (min-width: 992px) {
+    .hs-sidebar {
+        width: var(--hs-sidebar-width);
+        min-height: 100vh;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        box-shadow: var(--hs-shadow-xs);
+    }
+}
+
+.hs-sidebar__inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 1.5rem 1.15rem;
+    gap: 1.5rem;
+}
+
+.hs-sidebar .btn-close-white {
+    filter: none;
+    opacity: 0.65;
+    transition: opacity var(--hs-transition);
+}
+
+.hs-sidebar .btn-close-white:hover {
+    opacity: 1;
+}
+
+.hs-brand {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    padding: 0.35rem 0.65rem;
+    border-left: 4px solid var(--hs-green);
+    transition: transform var(--hs-transition);
+}
+
+.hs-brand:hover {
+    transform: translateX(2px);
+}
+
+.hs-brand strong {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--hs-green-dark);
+    line-height: 1.1;
+}
+
+.hs-brand small {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--hs-green);
+    margin-top: 2px;
+}
+
+.hs-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.hs-nav + .hs-nav {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--hs-border);
+    margin-top: auto;
+}
+
+.hs-nav__title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--hs-text-muted);
+    padding: 0 0.85rem 0.45rem;
+}
+
+.hs-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--hs-radius-sm);
+    color: var(--hs-text);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: background-color var(--hs-transition), color var(--hs-transition), transform var(--hs-transition);
+}
+
+.hs-nav__link i {
+    font-size: 1.1rem;
+    color: var(--hs-text-muted);
+    transition: color var(--hs-transition);
+    width: 1.25rem;
+    text-align: center;
+}
+
+.hs-nav__link:hover {
+    background-color: var(--hs-green-light);
+    color: var(--hs-green-dark);
+    transform: translateX(3px);
+}
+
+.hs-nav__link:hover i {
+    color: var(--hs-green);
+}
+
+.hs-nav__link.is-active {
+    background-color: var(--hs-green);
+    color: var(--hs-surface);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(25, 135, 84, 0.25);
+}
+
+.hs-nav__link.is-active i {
+    color: var(--hs-surface);
+}
+
+.hs-nav__link.is-active:hover {
+    background-color: var(--hs-green-dark);
+    color: var(--hs-surface);
+    transform: none;
+}
+
+/* ==========================================================================
+   ОСНОВНА КОЛОНКА ТА ВЕРХНЯ ПАНЕЛЬ (TOPBAR)
+   ========================================================================== */
+
+.hs-main-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.hs-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    height: var(--hs-topbar-height);
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hs-border);
+    padding: 0 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.hs-topbar__title {
+    display: flex;
+    flex-direction: column;
+    margin-right: auto;
+}
+
+.hs-topbar__title strong {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--hs-text);
+    line-height: 1.2;
+}
+
+.hs-topbar__title small {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--hs-green);
+}
+
+.hs-iconbtn {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--hs-radius-sm);
+    border: 1px solid var(--hs-border);
+    background-color: var(--hs-surface);
+    color: var(--hs-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: all var(--hs-transition);
+}
+
+.hs-iconbtn:hover {
+    background-color: var(--hs-green-light);
+    border-color: var(--hs-green-border);
+    color: var(--hs-green-dark);
+}
+
+.hs-menubtn {
+    display: inline-flex;
+}
+
+@media (min-width: 992px) {
+    .hs-menubtn {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   КОНТЕНТНА ОБЛАСТЬ, ЗАГОЛОВКИ ТА КНОПКИ ШВИДКИХ ДІЙ
+   ========================================================================== */
+
+.hs-content {
+    padding: 1.75rem;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.hs-section {
+    scroll-margin-top: calc(var(--hs-topbar-height) + 1.25rem);
+}
+
+.hs-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--hs-green-dark);
+    margin: 0 0 0.25rem;
+    letter-spacing: -0.02em;
+}
+
+.hs-sub {
+    color: var(--hs-text-muted);
+    font-size: 0.95rem;
+    margin: 0 0 1.25rem;
+}
+
+.hs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.5rem;
+}
+
+.hs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.58rem 1.1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-radius: var(--hs-radius-sm);
+    border: 1px solid var(--hs-border);
+    background-color: var(--hs-surface);
+    color: var(--hs-text);
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--hs-shadow-xs);
+    transition: all var(--hs-transition);
+}
+
+.hs-btn:hover {
+    background-color: var(--hs-green-light);
+    border-color: var(--hs-green);
+    color: var(--hs-green-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--hs-shadow-sm);
+}
+
+.hs-btn:active {
+    transform: translateY(0);
+}
+
+.hs-btn--primary {
+    background-color: var(--hs-green);
+    border-color: var(--hs-green);
+    color: var(--hs-surface);
+    box-shadow: 0 4px 12px rgba(25, 135, 84, 0.22);
+}
+
+.hs-btn--primary:hover {
+    background-color: var(--hs-green-dark);
+    border-color: var(--hs-green-dark);
+    color: var(--hs-surface);
+    box-shadow: 0 6px 16px rgba(17, 92, 57, 0.28);
+}
+
+.hs-btn--sm {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.83rem;
+}
+
+/* ==========================================================================
+   КАРТКИ СТАТИСТИКИ (KPI)
+   ========================================================================== */
+
+.hs-stat {
+    background-color: var(--hs-surface);
+    border: 1px solid var(--hs-border);
+    border-top: 3px solid var(--hs-green);
+    border-radius: var(--hs-radius-md);
+    padding: 1.1rem 1.15rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--hs-shadow-sm);
+    transition: transform var(--hs-transition), box-shadow var(--hs-transition);
+}
+
+.hs-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hs-shadow-md);
+}
+
+.hs-stat__label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--hs-text-muted);
+    margin-bottom: 0.45rem;
+}
+
+.hs-stat__value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--hs-green-dark);
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+    letter-spacing: -0.02em;
+}
+
+.hs-stat__note {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--hs-green);
+    background-color: var(--hs-green-soft);
+    padding: 0.16rem 0.5rem;
+    border-radius: 999px;
+}
+
+/* ==========================================================================
+   ОСНОВНІ КАРТКИ (CARDS)
+   ========================================================================== */
+
+.hs-card {
+    background-color: var(--hs-surface);
+    border: 1px solid var(--hs-border);
+    border-radius: var(--hs-radius-md);
+    box-shadow: var(--hs-shadow-sm);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: box-shadow var(--hs-transition);
+}
+
+.hs-card:hover {
+    box-shadow: var(--hs-shadow-md);
+}
+
+.hs-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 1.35rem;
+    border-bottom: 1px solid var(--hs-border);
+    background-color: #fcfefd;
+}
+
+.hs-card__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--hs-green-dark);
+    margin: 0;
+}
+
+.hs-toggle {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--hs-radius-sm);
+    border: 1px solid transparent;
+    background-color: var(--hs-green-soft);
+    color: var(--hs-green-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--hs-transition);
+}
+
+.hs-toggle:hover {
+    background-color: var(--hs-green);
+    color: var(--hs-surface);
+}
+
+.hs-toggle i {
+    transition: transform var(--hs-transition);
+}
+
+.hs-toggle[aria-expanded="false"] i {
+    transform: rotate(180deg);
+}
+
+.hs-card__body {
+    padding: 1.3rem 1.35rem;
+    flex: 1 1 auto;
+}
+
+.hs-card.is-collapsed .hs-card__body,
+.hs-card__body[hidden] {
+    display: none;
+}
+
+/* ==========================================================================
+   ТАБЛИЦЯ ГРАВЦІВ ТА ЧІПИ
+   ========================================================================== */
+
+.hs-table {
+    margin-bottom: 0;
+    color: var(--hs-text);
+}
+
+.hs-table thead th {
+    background-color: var(--hs-green-soft);
+    color: var(--hs-green-dark);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--hs-green-border);
+    padding: 0.72rem 0.85rem;
+    white-space: nowrap;
+}
+
+.hs-table tbody td {
+    padding: 0.8rem 0.85rem;
+    border-bottom: 1px solid var(--hs-border);
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.hs-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.hs-table tbody tr {
+    transition: background-color var(--hs-transition);
+}
+
+.hs-table tbody tr:hover {
+    background-color: #f8fbf9;
+}
+
+.hs-table tbody td:first-child {
+    font-weight: 600;
+}
+
+.hs-chip {
+    display: inline-block;
+    background-color: var(--hs-green-light);
+    color: var(--hs-green-dark);
+    border: 1px solid var(--hs-green-border);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   КАЛЕНДАР, ВІДВІДУВАНІСТЬ (CHECKS), МАТЧІ ТА АКТИВНОСТІ
+   ========================================================================== */
+
+.hs-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--hs-text-muted);
+    margin-bottom: 0.85rem;
+}
+
+.hs-meta strong {
+    color: var(--hs-green-dark);
+}
+
+/* Тижневий перемикач тренувань */
+.hs-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.45rem;
+    margin-bottom: 1.1rem;
+}
+
+.hs-week__day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.52rem 0.2rem;
+    border-radius: var(--hs-radius-sm);
+    border: 1px solid var(--hs-border);
+    background-color: var(--hs-surface);
+    color: var(--hs-text);
+    cursor: pointer;
+    transition: all var(--hs-transition);
+}
+
+.hs-week__day small {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--hs-text-muted);
+    text-transform: uppercase;
+}
+
+.hs-week__day strong {
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.hs-week__day:hover {
+    background-color: var(--hs-green-light);
+    border-color: var(--hs-green-border);
+    color: var(--hs-green-dark);
+}
+
+.hs-week__day.is-active {
+    background-color: var(--hs-green);
+    border-color: var(--hs-green);
+    color: var(--hs-surface);
+    box-shadow: 0 4px 10px rgba(25, 135, 84, 0.25);
+}
+
+.hs-week__day.is-active small {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* Розклад тренувань */
+.hs-plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.hs-plain li {
+    padding: 0.65rem 0.9rem;
+    border-left: 3px solid var(--hs-green);
+    background-color: var(--hs-green-soft);
+    border-radius: 0 var(--hs-radius-sm) var(--hs-radius-sm) 0;
+    font-size: 0.9rem;
+}
+
+.hs-plain li strong {
+    color: var(--hs-green-dark);
+}
+
+.hs-plain li small {
+    color: var(--hs-text-muted);
+    margin-top: 0.15rem;
+}
+
+/* Список відвідуваності з чекбоксами */
+.hs-checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.hs-checks li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    background-color: var(--hs-bg);
+    border: 1px solid var(--hs-border);
+    border-radius: var(--hs-radius-sm);
+    transition: background-color var(--hs-transition), border-color var(--hs-transition);
+}
+
+.hs-checks li:hover {
+    background-color: var(--hs-green-soft);
+    border-color: var(--hs-green-border);
+}
+
+.hs-checks label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--hs-text);
+    cursor: pointer;
+}
+
+.hs-checks .form-check-input {
+    width: 1.15em;
+    height: 1.15em;
+    margin-top: 0;
+    border-color: #9cb8a8;
+    cursor: pointer;
+    transition: background-color var(--hs-transition), border-color var(--hs-transition);
+}
+
+.hs-checks .form-check-input:checked {
+    background-color: var(--hs-green);
+    border-color: var(--hs-green);
+}
+
+.hs-checks .form-check-input:focus {
+    border-color: var(--hs-green);
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.2);
+}
+
+.hs-checks li small {
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.hs-note {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--hs-green-dark);
+}
+
+/* Найближчі матчі */
+.hs-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.hs-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.72rem;
+    border: 1px solid var(--hs-border);
+    border-radius: var(--hs-radius-sm);
+    background-color: var(--hs-surface);
+    transition: all var(--hs-transition);
+}
+
+.hs-list li:hover {
+    border-color: var(--hs-green-border);
+    background-color: var(--hs-green-soft);
+}
+
+.hs-date {
+    flex: 0 0 52px;
+    height: 52px;
+    border-radius: var(--hs-radius-sm);
+    background-color: var(--hs-green-light);
+    border: 1px solid var(--hs-green-border);
+    color: var(--hs-green-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+}
+
+.hs-date small {
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--hs-green);
+}
+
+.hs-date strong {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+.hs-list li > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.hs-list li > div strong {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--hs-text);
+}
+
+.hs-list li > div small {
+    font-size: 0.82rem;
+    color: var(--hs-text-muted);
+    margin-top: 2px;
+}
+
+/* Список тренувальних активностей */
+.hs-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.hs-rows li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    background-color: var(--hs-bg);
+    border: 1px solid var(--hs-border);
+    border-radius: var(--hs-radius-sm);
+    transition: all var(--hs-transition);
+}
+
+.hs-rows li:hover {
+    background-color: var(--hs-green-soft);
+    border-color: var(--hs-green-border);
+}
+
+.hs-rows li > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.hs-rows li > div strong {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--hs-text);
+}
+
+.hs-rows li > div small {
+    font-size: 0.82rem;
+    color: var(--hs-text-muted);
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   АДАПТИВНІСТЬ (ПЛАНШЕТИ ТА СМАРТФОНИ)
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+    .hs-topbar {
+        padding: 0 1.25rem;
+    }
+
+    .hs-content {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hs-topbar {
+        padding: 0 1rem;
+        height: 62px;
+    }
+
+    .hs-content {
+        padding: 1rem;
+    }
+
+    .hs-title {
+        font-size: 1.4rem;
+    }
+
+    .hs-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hs-actions .hs-btn--primary {
+        grid-column: 1 / -1;
+    }
+
+    .hs-stat {
+        padding: 0.95rem 1rem;
+    }
+
+    .hs-stat__value {
+        font-size: 1.5rem;
+    }
+
+    .hs-card__head,
+    .hs-card__body {
+        padding: 1rem;
+    }
+
+    .hs-week {
+        gap: 0.25rem;
+    }
+
+    .hs-week__day {
+        padding: 0.45rem 0.1rem;
+    }
+
+    .hs-week__day small {
+        font-size: 0.65rem;
+    }
+
+    .hs-week__day strong {
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,239 @@
+/* ==========================================================================
+   KLUBBÖVERSIKT – ДОДАТКОВЕ ОФОРМЛЕННЯ (лише CSS)
+   ========================================================================== */
+
+:root {
+    --hs-navy: #12274b;
+    --hs-gap: 1.5rem;
+}
+
+/* ---------- Темно-сині заголовки ---------- */
+.hs-title,
+.hs-card__title,
+.hs-stat__value,
+.hs-table thead th {
+    color: var(--hs-navy);
+}
+
+.hs-title {
+    font-size: 1.85rem;
+}
+
+.hs-card__title {
+    position: relative;
+    padding-left: 0.9rem;
+}
+
+.hs-card__title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12%;
+    bottom: 12%;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--hs-green);
+}
+
+/* ---------- Сітка Dashboard ---------- */
+#start {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--hs-gap);
+    align-content: start;
+}
+
+@media (min-width: 1200px) {
+    #start {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Заголовок, привітання, кнопки і статистика – на всю ширину */
+#start > .hs-title,
+#start > .hs-sub,
+#start > .hs-actions,
+#start > .row {
+    grid-column: 1 / -1;
+}
+
+#start > .hs-title { margin: 0; }
+#start > .hs-sub { margin: -0.75rem 0 0; }
+#start > .hs-actions { margin: 0; }
+
+/* Чотири блоки: однакова ширина, без впливу Bootstrap col-* */
+#start > .hs-section {
+    width: 100%;
+    max-width: 100%;
+    flex: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+/* Однакові відступи та вирівнювання в усіх картках */
+.hs-card__head {
+    padding: 1.15rem 1.5rem;
+}
+
+.hs-card__body {
+    padding: 1.35rem 1.5rem 1.5rem;
+}
+
+/* ---------- Кнопки дій: однакова висота ---------- */
+.hs-actions > .hs-btn {
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border-radius: 10px;
+}
+
+/* ---------- Форми всередині .hs-actions (display не чіпаємо) ---------- */
+#createTeamForm,
+#addMemberForm {
+    flex: 0 0 100%;
+    width: 100%;
+    background: var(--hs-surface);
+    border: 1px solid var(--hs-border);
+    border-radius: var(--hs-radius-md);
+    box-shadow: var(--hs-shadow-sm);
+    padding: 1.5rem;
+    margin-top: 0.25rem !important;
+}
+
+#createTeamForm label,
+#addMemberForm label {
+    display: block;
+    margin: 0.85rem 0 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--hs-navy);
+}
+
+#createTeamForm input,
+#addMemberForm input {
+    width: 100%;
+    min-height: 42px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--hs-border);
+    border-radius: var(--hs-radius-sm);
+    background: #fbfdfc;
+}
+
+#createTeamForm input:focus,
+#addMemberForm input:focus {
+    outline: none;
+    border-color: var(--hs-green);
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.18);
+}
+
+#createTeamForm .hs-btn,
+#addMemberForm .hs-btn {
+    margin-top: 1.1rem !important;
+    margin-right: 0.5rem;
+}
+
+/* ---------- Статистика: 4 в ряд на широкому екрані ---------- */
+#start > .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--hs-gap);
+    margin: 0;
+}
+
+#start > .row > [class*="col-"] {
+    width: auto;
+    max-width: none;
+    flex: none;
+    margin: 0;
+    padding: 0;
+}
+
+@media (min-width: 1200px) {
+    #start > .row {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    #start > .row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.hs-stat {
+    min-height: 130px;
+    border-top-width: 4px;
+}
+
+/* ---------- MEDLEMMAR: 100% ширини під блоками ---------- */
+.hs-main-col > #medlemmar {
+    width: 100%;
+    max-width: 1440px;
+    flex: none;
+    margin: 0 auto;
+    /* section стоїть поза <main>, тому дублюємо відступи .hs-content */
+    padding: 0 1.75rem 2.5rem;
+}
+
+.hs-main-col > #medlemmar .hs-card {
+    height: auto;
+}
+
+.hs-main-col > #medlemmar .hs-card__body {
+    padding: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.hs-table {
+    width: 100%;
+    min-width: 760px; /* на телефоні – горизонтальний скрол */
+    table-layout: auto;
+}
+
+.hs-table thead th {
+    padding: 1rem 1.5rem;
+    border-bottom: 2px solid var(--hs-green-border);
+    text-align: left;
+}
+
+.hs-table tbody td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--hs-border);
+    text-align: left;
+}
+
+.hs-table td:last-child,
+.hs-table th:last-child {
+    white-space: nowrap;
+}
+
+/* ---------- Адаптивність ---------- */
+@media (max-width: 991.98px) {
+    .hs-main-col > #medlemmar {
+        padding: 0 1.25rem 2rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    :root { --hs-gap: 1rem; }
+
+    .hs-main-col > #medlemmar {
+        padding: 0 1rem 1.5rem;
+    }
+
+    .hs-card__head,
+    .hs-card__body {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .hs-main-col > #medlemmar .hs-card__body {
+        padding: 0;
+    }
+
+    .hs-table thead th,
+    .hs-table tbody td {
+        padding: 0.8rem 1rem;
+    }
+}

@@ -1,0 +1,156 @@
+
+// Visa formulär för att skapa ett lag
+function showCreateTeamForm() {
+    document.getElementById("createTeamForm").style.display = "block";
+    document.getElementById("teamId").value = "";
+}
+
+// Skapa eller återanvänd lag i MySQL
+async function createTeam(name, coachId, memberIds) {
+
+    const formData = new URLSearchParams();
+
+    formData.append("name", name);
+    formData.append("coach_id", coachId);
+    formData.append("member_ids", memberIds.join(","));
+
+    const response = await fetch("/sports_club/api/add_team.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: formData
+    });
+
+    // Спочатку отримуємо звичайний текст
+    const responseText = await response.text();
+
+    console.log("Server status:", response.status);
+    console.log("Server response:", responseText);
+
+    // Перевіряємо, чи сервер повернув JSON
+    let result;
+
+    try {
+        result = JSON.parse(responseText);
+    } catch (error) {
+
+        throw new Error(
+            "Сервер повернув HTML або неправильний JSON. " +
+            "Перевір PHP-файл. Відповідь сервера: " +
+            responseText.substring(0, 300)
+        );
+    }
+
+    if (!response.ok || result.success === false) {
+        throw new Error(
+            result.message || "Помилка створення команди"
+        );
+    }
+
+    return result;
+}
+
+// Hantera formuläret
+async function handleCreateTeam() {
+
+    const name = document.getElementById("teamName").value.trim();
+
+    const coachId = Number(
+        document.getElementById("coachId").value
+    );
+
+    const memberIdsInput =
+        document.getElementById("memberIds").value.trim();
+
+    // Kontrollera lagnamn
+    if (!name) {
+        alert("Ange lagnamn!");
+        return;
+    }
+
+    // Kontrollera tränar-ID
+    if (!Number.isInteger(coachId) || coachId <= 0) {
+        alert("Ange ett giltigt tränar-ID!");
+        return;
+    }
+
+    // Konvertera medlems-ID
+    const memberIds = memberIdsInput === ""
+        ? []
+        : memberIdsInput
+            .split(",")
+            .map(id => id.trim())
+            .map(Number);
+
+    // Kontrollera medlems-ID
+    if (
+        memberIds.some(id =>
+            !Number.isInteger(id) || id <= 0
+        )
+    ) {
+        alert("Ange giltiga medlems-ID!");
+        return;
+    }
+
+    // Kontrollera dubbletter i formuläret
+    if (new Set(memberIds).size !== memberIds.length) {
+        alert("Samma medlems-ID får inte anges flera gånger!");
+        return;
+    }
+
+    try {
+
+        const team = await createTeam(
+            name,
+            coachId,
+            memberIds
+        );
+
+        alert(team.message || "Lag har sparats!");
+
+        console.log("Team result:", team);
+
+        // Rensa formuläret
+        document.getElementById("teamName").value = "";
+        document.getElementById("coachId").value = "";
+        document.getElementById("memberIds").value = "";
+        document.getElementById("teamId").value = "";
+
+        document.getElementById("createTeamForm").style.display = "none";
+
+        // Ladda om lag
+        await loadTeams();
+
+    } catch (error) {
+
+        console.error("Team error:", error);
+
+        alert("Fel: " + error.message);
+    }
+}
+
+// Hämta alla lag
+async function loadTeams() {
+
+    try {
+
+        const response = await fetch("api/teams.php");
+
+        if (!response.ok) {
+            throw new Error("Kunde inte hämta lagen");
+        }
+
+        const teams = await response.json();
+
+        console.table(teams);
+
+        return teams;
+
+    } catch (error) {
+
+        console.error("Teams error:", error);
+
+        return [];
+    }
+}

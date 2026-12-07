@@ -1,0 +1,1546 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   HAMMARBY SPORTKLUBB — ADMIN DASHBOARD STYLES (css/styles.css)
+   Кольорова гама: Насичений зелений (#198754), темно-зелений (#115c39),
+   білий (#FFFFFF) та світлий м'ятно-сірий фон (#F5F8F5).
+   ========================================================================== */
+
+:root {
+    --hs-green: #198754;
+    --hs-green-dark: #115c39;
+    --hs-green-darker: #0c4429;
+    --hs-green-light: #e8f5ee;
+    --hs-green-soft: #f0f9f4;
+    --hs-green-border: #c6e6d5;
+
+    --hs-bg: #f5f8f5;
+    --hs-surface: #ffffff;
+    --hs-text: #16241d;
+    --hs-text-muted: #5a6e63;
+    --hs-border: #dfe8e2;
+
+    --hs-danger: #dc3545;
+    --hs-danger-bg: #fdebec;
+
+    --hs-sidebar-width: 270px;
+    --hs-topbar-height: 70px;
+
+    --hs-radius-sm: 8px;
+    --hs-radius-md: 14px;
+    --hs-radius-lg: 18px;
+
+    --hs-shadow-xs: 0 1px 3px rgba(17, 92, 57, 0.04);
+    --hs-shadow-sm: 0 4px 14px rgba(17, 92, 57, 0.06);
+    --hs-shadow-md: 0 10px 26px rgba(17, 92, 57, 0.1);
+
+    --hs-transition: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Базові налаштування та захист від горизонтального скролу */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body.page-admin {
+    margin: 0;
+    background-color: var(--hs-bg);
+    color: var(--hs-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   БІЧНА ПАНЕЛЬ (SIDEBAR)
+   ========================================================================== */
+
+.hs-sidebar-col {
+    flex: 0 0 auto;
+}
+
+.hs-sidebar {
+    background: linear-gradient(180deg, var(--hs-surface) 0%, #fafcfa 100%);
+    border-right: 1px solid var(--hs-border);
+    color: var(--hs-text);
+    --bs-offcanvas-width: var(--hs-sidebar-width);
+}
+
+@media (min-width: 992px) {
+    .hs-sidebar {
+        width: var(--hs-sidebar-width);
+        min-height: 100vh;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        box-shadow: var(--hs-shadow-xs);
+    }
+}
+
+.hs-sidebar__inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 1.5rem 1.15rem;
+    gap: 1.5rem;
+}
+
+/* Кнопка закриття offcanvas (перевизначаємо білий хрестик Bootstrap під світлий фон) */
+.hs-sidebar .btn-close-white {
+    filter: none;
+    opacity: 0.65;
+    transition: opacity var(--hs-transition);
+}
+
+.hs-sidebar .btn-close-white:hover {
+    opacity: 1;
+}
+
+/* Логотип / Бренд клубу */
+.hs-brand {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    padding: 0.35rem 0.65rem;
+    border-left: 4px solid var(--hs-green);
+    transition: transform var(--hs-transition);
+}
+
+.hs-brand:hover {
+    transform: translateX(2px);
+}
+
+.hs-brand strong {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--hs-green-dark);
+    line-height: 1.1;
+}
+
+.hs-brand small {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--hs-green);
+    margin-top: 2px;
+}
+
+/* Навігаційні блоки в сайдбарі */
+.hs-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.hs-nav + .hs-nav {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--hs-border);
+    margin-top: auto;
+}
+
+.hs-nav__title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--hs-text-muted);
+    padding: 0 0.85rem 0.45rem;
+}
+
+.hs-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--hs-radius-sm);
+    color: var(--hs-text);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: background-color var(--hs-transition), color var(--hs-transition), transform var(--hs-transition);
+}
+
+.hs-nav__link i {
+    font-size: 1.1rem;
+    color: var(--hs-text-muted);
+    transition: color var(--hs-transition);
+    width: 1.25rem;
+    text-align: center;
+}
+
+.hs-nav__link:hover {
+    background-color: var(--hs-green-light);
+    color: var(--hs-green-dark);
+    transform: translateX(3px);
+}
+
+.hs-nav__link:hover i {
+    color: var(--hs-green);
+}
+
+/* Активний пункт меню */
+.hs-nav__link.is-active {
+    background-color: var(--hs-green);
+    color: var(--hs-surface);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(25, 135, 84, 0.25);
+}
+
+.hs-nav__link.is-active i {
+    color: var(--hs-surface);
+}
+
+.hs-nav__link.is-active:hover {
+    background-color: var(--hs-green-dark);
+    color: var(--hs-surface);
+    transform: none;
+}
+
+/* ==========================================================================
+   ОСНОВНА КОЛОНКА ТА ВЕРХНЯ ПАНЕЛЬ (TOPBAR)
+   ========================================================================== */
+
+.hs-main-col {
+    min-width: 0; /* Запобігає розтягуванню flex-елемента за межі екрана */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.hs-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    height: var(--hs-topbar-height);
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hs-border);
+    padding: 0 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.hs-topbar__title {
+    display: flex;
+    flex-direction: column;
+    margin-right: auto;
+}
+
+.hs-topbar__title strong {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--hs-text);
+    line-height: 1.2;
+}
+
+.hs-topbar__title small {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--hs-green);
+}
+
+.hs-iconbtn {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--hs-radius-sm);
+    border: 1px solid var(--hs-border);
+    background-color: var(--hs-surface);
+    color: var(--hs-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: all var(--hs-transition);
+}
+
+.hs-iconbtn:hover {
+    background-color: var(--hs-green-light);
+    border-color: var(--hs-green-border);
+    color: var(--hs-green-dark);
+}
+
+.hs-menubtn {
+    display: inline-flex;
+}
+
+@media (min-width: 992px) {
+    .hs-menubtn {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   КОНТЕНТНА ОБЛАСТЬ, ЗАГОЛОВКИ ТА КНОПКИ ШВИДКИХ ДІЙ
+   ========================================================================== */
+
+.hs-content {
+    padding: 1.75rem;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.hs-section {
+    scroll-margin-top: calc(var(--hs-topbar-height) + 1.25rem);
+}
+
+.hs-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--hs-green-dark);
+    margin: 0 0 0.25rem;
+    letter-spacing: -0.02em;
+}
+
+.hs-sub {
+    color: var(--hs-text-muted);
+    font-size: 0.95rem;
+    margin: 0 0 1.25rem;
+}
+
+/* Панель кнопок дій */
+.hs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.5rem;
+}
+
+.hs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.58rem 1.1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-radius: var(--hs-radius-sm);
+    border: 1px solid var(--hs-border);
+    background-color: var(--hs-surface);
+    color: var(--hs-text);
+    cursor: pointer;
+    box-shadow: var(--hs-shadow-xs);
+    transition: all var(--hs-transition);
+}
+
+.hs-btn:hover {
+    background-color: var(--hs-green-light);
+    border-color: var(--hs-green);
+    color: var(--hs-green-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--hs-shadow-sm);
+}
+
+.hs-btn:active {
+    transform: translateY(0);
+}
+
+.hs-btn--primary {
+    background-color: var(--hs-green);
+    border-color: var(--hs-green);
+    color: var(--hs-surface);
+    box-shadow: 0 4px 12px rgba(25, 135, 84, 0.22);
+}
+
+.hs-btn--primary:hover {
+    background-color: var(--hs-green-dark);
+    border-color: var(--hs-green-dark);
+    color: var(--hs-surface);
+    box-shadow: 0 6px 16px rgba(17, 92, 57, 0.28);
+}
+
+/* ==========================================================================
+   КАРТКИ СТАТИСТИКИ (KPI)
+   ========================================================================== */
+
+.hs-stat {
+    background-color: var(--hs-surface);
+    border: 1px solid var(--hs-border);
+    border-top: 3px solid var(--hs-green);
+    border-radius: var(--hs-radius-md);
+    padding: 1.25rem 1.35rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--hs-shadow-sm);
+    transition: transform var(--hs-transition), box-shadow var(--hs-transition);
+}
+
+.hs-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hs-shadow-md);
+}
+
+.hs-stat__label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--hs-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.hs-stat__value {
+    font-size: 1.95rem;
+    font-weight: 800;
+    color: var(--hs-green-dark);
+    line-height: 1.1;
+    margin-bottom: 0.45rem;
+    letter-spacing: -0.02em;
+}
+
+.hs-stat__note {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--hs-green);
+    background-color: var(--hs-green-soft);
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+}
+
+/* ==========================================================================
+   ОСНОВНІ КАРТКИ (CARDS)
+   ========================================================================== */
+
+.hs-card {
+    background-color: var(--hs-surface);
+    border: 1px solid var(--hs-border);
+    border-radius: var(--hs-radius-md);
+    box-shadow: var(--hs-shadow-sm);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: box-shadow var(--hs-transition);
+}
+
+.hs-card:hover {
+    box-shadow: var(--hs-shadow-md);
+}
+
+.hs-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.15rem 1.4rem;
+    border-bottom: 1px solid var(--hs-border);
+    background-color: #fcfefd;
+}
+
+.hs-card__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--hs-green-dark);
+    margin: 0;
+}
+
+.hs-toggle {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--hs-radius-sm);
+    border: 1px solid transparent;
+    background-color: var(--hs-green-soft);
+    color: var(--hs-green-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--hs-transition);
+}
+
+.hs-toggle:hover {
+    background-color: var(--hs-green);
+    color: var(--hs-surface);
+}
+
+.hs-toggle i {
+    transition: transform var(--hs-transition);
+}
+
+.hs-toggle[aria-expanded="false"] i {
+    transform: rotate(180deg);
+}
+
+.hs-card__body {
+    padding: 1.35rem 1.4rem;
+    flex: 1 1 auto;
+}
+
+/* Підтримка згортання картки через JS */
+.hs-card.is-collapsed .hs-card__body,
+.hs-card__body[hidden] {
+    display: none;
+}
+
+/* ==========================================================================
+   ТАБЛИЦЯ УЧАСНИКІВ ТА БЕЙДЖІ (PILLS / CHIPS)
+   ========================================================================== */
+
+.hs-table {
+    margin-bottom: 0;
+    color: var(--hs-text);
+}
+
+.hs-table thead th {
+    background-color: var(--hs-green-soft);
+    color: var(--hs-green-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--hs-green-border);
+    padding: 0.75rem 0.9rem;
+    white-space: nowrap;
+}
+
+.hs-table tbody td {
+    padding: 0.85rem 0.9rem;
+    border-bottom: 1px solid var(--hs-border);
+    font-size: 0.92rem;
+    vertical-align: middle;
+}
+
+.hs-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.hs-table tbody tr {
+    transition: background-color var(--hs-transition);
+}
+
+.hs-table tbody tr:hover {
+    background-color: #f8fbf9;
+}
+
+.hs-table tbody td:first-child {
+    font-weight: 600;
+}
+
+/* Статус-пігулки */
+.hs-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+}
+
+.hs-pill--success {
+    background-color: var(--hs-green-light);
+    color: var(--hs-green-dark);
+    border: 1px solid var(--hs-green-border);
+}
+
+.hs-pill--danger {
+    background-color: var(--hs-danger-bg);
+    color: var(--hs-danger);
+    border: 1px solid #f5c2c7;
+}
+
+/* Чіпи команд (F2014, P2016) */
+.hs-chip {
+    display: inline-block;
+    background-color: var(--hs-green);
+    color: var(--hs-surface);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    margin-right: 0.45rem;
+    letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   СПИСКИ КОМАНД, КАЛЕНДАР ТА ПОДІЇ
+   ========================================================================== */
+
+/* Список команд та тренерів */
+.hs-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.hs-rows li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0.95rem;
+    background-color: var(--hs-bg);
+    border: 1px solid var(--hs-border);
+    border-radius: var(--hs-radius-sm);
+    transition: all var(--hs-transition);
+}
+
+.hs-rows li:hover {
+    background-color: var(--hs-green-soft);
+    border-color: var(--hs-green-border);
+}
+
+.hs-rows li strong {
+    font-weight: 600;
+    color: var(--hs-text);
+}
+
+.hs-rows li small {
+    color: var(--hs-text-muted);
+    font-weight: 600;
+    font-size: 0.82rem;
+}
+
+/* Мета-інформація (діапазон дат / сума оплат) */
+.hs-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--hs-text-muted);
+    margin-bottom: 0.85rem;
+}
+
+.hs-meta strong.text-success {
+    color: var(--hs-green) !important;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+/* Тижневий перемикач у календарі */
+.hs-week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.45rem;
+    margin-bottom: 1.15rem;
+}
+
+.hs-week__day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.55rem 0.25rem;
+    border-radius: var(--hs-radius-sm);
+    border: 1px solid var(--hs-border);
+    background-color: var(--hs-surface);
+    color: var(--hs-text);
+    cursor: pointer;
+    transition: all var(--hs-transition);
+}
+
+.hs-week__day small {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--hs-text-muted);
+    text-transform: uppercase;
+}
+
+.hs-week__day strong {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.hs-week__day:hover {
+    background-color: var(--hs-green-light);
+    border-color: var(--hs-green-border);
+    color: var(--hs-green-dark);
+}
+
+.hs-week__day.is-active {
+    background-color: var(--hs-green);
+    border-color: var(--hs-green);
+    color: var(--hs-surface);
+    box-shadow: 0 4px 10px rgba(25, 135, 84, 0.25);
+}
+
+.hs-week__day.is-active small {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Розклад занять на обраний день */
+.hs-plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.hs-plain li {
+    padding: 0.65rem 0.9rem;
+    border-left: 3px solid var(--hs-green);
+    background-color: var(--hs-green-soft);
+    border-radius: 0 var(--hs-radius-sm) var(--hs-radius-sm) 0;
+    font-size: 0.9rem;
+}
+
+.hs-plain li strong {
+    color: var(--hs-green-dark);
+    margin-right: 0.45rem;
+}
+
+/* Найближчі події */
+.hs-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.hs-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    padding: 0.75rem;
+    border: 1px solid var(--hs-border);
+    border-radius: var(--hs-radius-sm);
+    background-color: var(--hs-surface);
+    transition: all var(--hs-transition);
+}
+
+.hs-list li:hover {
+    border-color: var(--hs-green-border);
+    background-color: var(--hs-green-soft);
+}
+
+.hs-date {
+    flex: 0 0 52px;
+    height: 52px;
+    border-radius: var(--hs-radius-sm);
+    background-color: var(--hs-green-light);
+    border: 1px solid var(--hs-green-border);
+    color: var(--hs-green-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+}
+
+.hs-date small {
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--hs-green);
+}
+
+.hs-date strong {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-top: 2px;
+}
+
+.hs-list li > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.hs-list li > div strong {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--hs-text);
+}
+
+.hs-list li > div small {
+    font-size: 0.82rem;
+    color: var(--hs-text-muted);
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   ПРОГРЕС-БАР ОПЛАТ
+   ========================================================================== */
+
+.hs-progress {
+    height: 12px;
+    background-color: var(--hs-green-light);
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.hs-progress .progress-bar {
+    background: linear-gradient(90deg, var(--hs-green) 0%, #20a768 100%);
+    border-radius: 999px;
+    transition: width 0.6s ease;
+}
+
+/* ==========================================================================
+   АДАПТИВНІСТЬ (ПЛАНШЕТИ ТА СМАРТФОНИ)
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+    .hs-topbar {
+        padding: 0 1.25rem;
+    }
+
+    .hs-content {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hs-topbar {
+        padding: 0 1rem;
+        height: 62px;
+    }
+
+    .hs-content {
+        padding: 1rem;
+    }
+
+    .hs-title {
+        font-size: 1.4rem;
+    }
+
+    .hs-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hs-actions .hs-btn--primary {
+        grid-column: 1 / -1;
+    }
+
+    .hs-stat {
+        padding: 1rem;
+    }
+
+    .hs-stat__value {
+        font-size: 1.6rem;
+    }
+
+    .hs-card__head,
+    .hs-card__body {
+        padding: 1rem;
+    }
+
+    .hs-week {
+        gap: 0.25rem;
+    }
+
+    .hs-week__day {
+        padding: 0.45rem 0.1rem;
+    }
+
+    .hs-week__day small {
+        font-size: 0.65rem;
+    }
+
+    .hs-week__day strong {
+        font-size: 0.9rem;
+    }
+}
+
+#coachesList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#coachesList > li {
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.coach-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.coach-info__top {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.coach-info__contact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #777;
+}
+
+.coach-info__contact a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.coach-info__contact a:hover {
+    text-decoration: underline;
+}
+/* ==================================================
+   12. SKAPA, VISA OCH REDIGERA LAG
+   Створення, перегляд та редагування команд
+   ================================================== */
+/* =========================================================
+   TEAM MANAGEMENT — DESIGN FIX
+   ========================================================= */
+
+/* Кнопки: використовуємо основні стилі .hs-actions вище */
+.page-admin .hs-actions {
+    align-items: center;
+    gap: 10px;
+}
+
+/* Форма створення / редагування команди */
+.page-admin #createTeamForm {
+    display: none;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 620px;
+    margin: 12px 0 22px !important;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid var(--hs-border);
+    border-top: 4px solid var(--hs-green);
+    border-radius: var(--hs-radius-md);
+    box-shadow: var(--hs-shadow-sm);
+}
+
+.page-admin #createTeamForm label {
+    display: block;
+    margin: 14px 0 6px;
+    color: var(--hs-green-dark);
+    font-size: .88rem;
+    font-weight: 700;
+}
+
+.page-admin #createTeamForm input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    color: var(--hs-text);
+    background: #fbfdfb;
+    border: 1px solid var(--hs-border);
+    border-radius: var(--hs-radius-sm);
+    font: inherit;
+}
+
+.page-admin #createTeamForm input:focus {
+    outline: none;
+    border-color: var(--hs-green);
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, .12);
+}
+
+.page-admin #createTeamForm input[readonly] {
+    background: var(--hs-green-soft);
+    color: var(--hs-text-muted);
+}
+
+.page-admin #createTeamForm button {
+    min-height: 42px;
+    margin: 18px 8px 0 0;
+    padding: 9px 20px;
+}
+
+/* Список команд */
+.page-admin #teamsList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin: 18px 0 28px;
+}
+
+.page-admin #teamsList:empty {
+    display: none;
+}
+
+.page-admin #teamsList > div {
+    min-width: 0;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid var(--hs-border);
+    border-radius: var(--hs-radius-md);
+    box-shadow: var(--hs-shadow-sm);
+    transition: box-shadow var(--hs-transition),
+                border-color var(--hs-transition);
+}
+
+.page-admin #teamsList > div:hover {
+    border-color: var(--hs-green-border);
+    box-shadow: var(--hs-shadow-md);
+}
+
+.page-admin #teamsList h3 {
+    margin: 0 0 14px;
+    padding-bottom: 12px;
+    color: var(--hs-green-dark);
+    border-bottom: 1px solid var(--hs-green-light);
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.page-admin #teamsList p {
+    margin: 8px 0;
+    color: var(--hs-text-muted);
+    font-size: .9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.page-admin #teamsList button {
+    min-height: 38px;
+    margin-top: 12px;
+    padding: 8px 18px;
+    color: var(--hs-green-dark);
+    background: var(--hs-green-light);
+    border: 1px solid var(--hs-green-border);
+    border-radius: var(--hs-radius-sm);
+    font-size: .87rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.page-admin #teamsList button:hover {
+    color: #fff;
+    background: var(--hs-green);
+    border-color: var(--hs-green);
+}
+
+.page-admin #teamsList > p {
+    grid-column: 1 / -1;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid var(--hs-border);
+    border-radius: var(--hs-radius-sm);
+    color: var(--hs-text-muted);
+}
+
+/* Не дозволяємо елементам розширювати сторінку */
+.page-admin,
+.page-admin .hs-main-col,
+.page-admin .hs-content {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.page-admin #teamsList > *,
+.page-admin .hs-stat {
+    min-width: 0;
+}
+
+/* Планшети */
+@media (max-width: 767.98px) {
+    .page-admin #teamsList {
+        grid-template-columns: 1fr;
+    }
+
+    .page-admin #createTeamForm {
+        max-width: 100%;
+        padding: 20px;
+    }
+}
+
+/* Телефони */
+@media (max-width: 575.98px) {
+    .page-admin .hs-content {
+        padding: 16px;
+    }
+
+    .page-admin .hs-title {
+        font-size: 1.35rem;
+        line-height: 1.25;
+    }
+
+    /* Статистичні картки одна під одною */
+    .page-admin #start > .row.g-3 > .col-6 {
+        flex: 0 0 100%;
+        width: 100%;
+    }
+
+    /* Зберігаємо двоколонкову сітку кнопок */
+    .page-admin .hs-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .page-admin .hs-actions > button {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 9px 10px;
+        font-size: .84rem;
+    }
+
+    .page-admin .hs-actions > button.hs-btn--primary {
+        grid-column: 1 / -1;
+    }
+
+    .page-admin #createTeamForm {
+        grid-column: 1 / -1;
+        padding: 17px;
+    }
+
+    .page-admin #createTeamForm button {
+        width: 100%;
+        margin: 12px 0 0;
+    }
+
+    .page-admin #teamsList > div {
+        padding: 18px;
+    }
+
+    .page-admin .hs-topbar {
+        gap: 8px;
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+}
+
+/* =========================================
+   ADMIN PAGE – LAYOUT FIX
+   ========================================= */
+
+.page-admin {
+    background: #f5f7f6;
+    overflow-x: hidden;
+}
+
+.page-admin .hs-main-col {
+    min-width: 0;
+    width: 100%;
+}
+
+.page-admin .hs-content {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 28px 32px 48px;
+    box-sizing: border-box;
+}
+
+.page-admin .hs-section {
+    min-width: 0;
+}
+
+.page-admin .hs-title {
+    margin-bottom: 8px;
+}
+
+.page-admin .hs-sub {
+    margin-bottom: 24px;
+}
+
+/* Кнопки дій */
+.page-admin .hs-actions {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    margin: 0 0 20px;
+}
+
+.page-admin .hs-actions .hs-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto !important;
+    min-width: 145px;
+    min-height: 42px;
+    padding: 10px 17px;
+    flex: 0 0 auto !important;
+    white-space: nowrap;
+}
+
+/* Усі кнопки всередині форм */
+.page-admin .hs-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.page-admin .hs-form-actions .hs-btn {
+    width: auto !important;
+    min-width: 120px;
+    flex: 0 0 auto !important;
+}
+
+/* Форми */
+.page-admin .hs-form-panel {
+    width: 100%;
+    margin: 16px 0 22px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e3e9e5;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(20, 50, 35, .05);
+    box-sizing: border-box;
+}
+
+.page-admin .hs-form-panel h3 {
+    margin: 0 0 18px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.page-admin .hs-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.page-admin .hs-form-grid > div {
+    min-width: 0;
+}
+
+.page-admin .hs-form-panel label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #405047;
+}
+
+.page-admin .hs-form-panel input {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #d8e1db;
+    border-radius: 8px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.page-admin .hs-form-panel input:focus {
+    outline: none;
+    border-color: #16834b;
+    box-shadow: 0 0 0 3px rgba(22, 131, 75, .12);
+}
+
+/* Список команд */
+.page-admin #teamsList {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* Статистика */
+.page-admin #start > .row.g-3 {
+    margin-top: 8px;
+}
+
+.page-admin .hs-stat {
+    height: 100%;
+    min-height: 120px;
+}
+
+/* Картки dashboard */
+.page-admin .hs-card {
+    height: 100%;
+    min-width: 0;
+}
+
+.page-admin .hs-card__body {
+    min-width: 0;
+}
+
+/* Календар */
+.page-admin .hs-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.page-admin .hs-week__day {
+    min-width: 0;
+}
+
+/* Таблиця */
+.page-admin .hs-table {
+    min-width: 650px;
+}
+
+/* Планшет */
+@media (max-width: 991.98px) {
+    .page-admin .hs-content {
+        padding: 22px 20px 36px;
+    }
+
+    .page-admin .hs-actions .hs-btn {
+        min-width: 130px;
+    }
+}
+
+/* Телефон */
+@media (max-width: 575.98px) {
+    .page-admin .hs-content {
+        padding: 18px 14px 30px;
+    }
+
+    .page-admin .hs-actions {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .page-admin .hs-actions .hs-btn {
+        width: 100% !important;
+        min-width: 0;
+        min-height: 44px;
+        padding: 9px 7px;
+        font-size: 13px;
+        white-space: normal;
+    }
+
+    .page-admin .hs-form-panel {
+        padding: 16px;
+    }
+
+    .page-admin .hs-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .page-admin .hs-form-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .page-admin .hs-form-actions .hs-btn {
+        width: 100% !important;
+        min-width: 0;
+    }
+
+    .page-admin .hs-week {
+        gap: 3px;
+    }
+
+    .page-admin .hs-week__day {
+        padding: 7px 2px;
+    }
+}
+
+
+
+
+
+/* ============================================
+   EDIT MEMBER MODAL — CLEAN FINAL VERSION
+   ============================================ */
+
+#editMemberModal {
+    display: none;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100%;
+    height: 100%;
+    z-index: 999999 !important;
+
+    background: transparent !important;
+    opacity: 1 !important;
+    pointer-events: none;
+
+    isolation: isolate;
+    box-sizing: border-box;
+}
+
+#editMemberModal .edit-modal-content {
+    position: fixed !important;
+
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+
+    width: 480px !important;
+    max-width: calc(100vw - 32px);
+    max-height: 90vh;
+
+    overflow-y: auto;
+    padding: 38px 36px;
+
+    background: #ffffff !important;
+    background-color: rgb(255,255,255) !important;
+    background-image: none !important;
+
+    opacity: 1 !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+
+    border: 1px solid #e5e9e6;
+    border-radius: 20px;
+
+    box-shadow: 0 15px 50px rgba(0,0,0,.22);
+
+    box-sizing: border-box;
+    pointer-events: auto;
+}
+
+#editMemberModal form {
+    background: #ffffff !important;
+    opacity: 1 !important;
+}
+
+#editMemberModal h3 {
+    margin: 0 0 28px;
+    color: #115c39 !important;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+#editMemberModal label {
+    display: block;
+    margin: 20px 0 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #34443a !important;
+}
+
+#editMemberModal input:not([type="hidden"]),
+#editMemberModal select {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 15px;
+
+    border: 1px solid #dce5df;
+    border-radius: 10px;
+
+    background: #ffffff !important;
+    color: #212529 !important;
+
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+#editMemberModal .edit-buttons {
+    display: flex;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+#editMemberModal .edit-buttons button {
+    flex: 1;
+    min-height: 48px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#editMemberModal button[type="submit"] {
+    background: #198754 !important;
+    color: #ffffff !important;
+}
+
+#editMemberModal button[type="button"] {
+    background: #edf1ee !important;
+    color: #34443a !important;
+}
+
+@media (max-width: 520px) {
+    #editMemberModal .edit-modal-content {
+        width: calc(100vw - 32px) !important;
+        padding: 28px 22px;
+    }
+
+    #editMemberModal h3 {
+        font-size: 22px;
+    }
+
+    #editMemberModal .edit-buttons {
+        flex-direction: column;
+    }
+}
+/* =========================================
+   CALENDAR – KLUBBENS KALENDER
+   ========================================= */
+/* Kalenderdagar / Дні календаря */
+.calendar-day {
+    width: 100%;
+    min-height: 65px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+/* Dagens datum / Поточна дата */
+.calendar-day.is-today {
+    border: 2px solid #2563eb;
+}
+
+/* Vald dag / Вибраний день */
+.calendar-day.is-selected {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+/* Dagar med aktiviteter / Дні з подіями */
+.calendar-day.has-events .calendar-dot {
+    color: #16a34a;
+    font-size: 11px;
+}
+
+.calendar-day.is-selected .calendar-dot {
+    color: #fff;
+}
+
+/* Mobilanpassning / Адаптація для мобільних */
+#calendarTable {
+    table-layout: fixed;
+    min-width: 420px;
+}
+
+#calendarTable th {
+    font-size: 13px;
+    background: #f8f9fa;
+}
+
+#calendarTable td {
+    padding: 3px;
+}
+
+@media (max-width: 576px) {
+
+    .calendar-day {
+        min-height: 48px;
+        font-size: 13px;
+    }
+
+    #calendarTable th {
+        font-size: 11px;
+        padding: 5px 2px;
+    }
+
+}

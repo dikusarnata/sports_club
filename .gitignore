@@ -3,3 +3,27 @@ config.php
 .env.*
 *.sql
 /config/database.php
+# Private club data
+/eif_medlemsregister_2027*.json
+/eif_traningsschema_vinter_var_2027.json
+
+# Archives and backups
+*.rar
+*.zip
+
+# Local environment
+.DS_Store
+Thumbs.db
+# Private configuration
+/config/
+
+# Private club data
+/eif/*.json
+
+# Archives
+*.rar
+*.zip
+
+# Temporary tests
+/api/test_db.php
+/test_event.html

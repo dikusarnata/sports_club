@@ -30,7 +30,7 @@ require_once __DIR__ . '/config.php';
     >
 
     <!-- Підключення власного CSS -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 
 </head>
 
